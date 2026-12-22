@@ -2,6 +2,7 @@
 requires = ["uv_build>=0.13.0,<0.14"]
 build-backend = "uv_build"
 
+
 [project]
 requires-python = ">=3.12"
 name = "pytest-xfail"
@@ -21,8 +22,10 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+
 [project.urls]
 Repository = "https://github.com/randolf-scholz/pytest-xfail"
+
 
 [tool.pytest]
 testpaths = ["src", "tests"]
