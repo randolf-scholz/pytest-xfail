@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 requires-python = ">=3.12"
 name = "pytest-xfail"
-version = "0.1.0"
+version = "0.1.1"
 description = "A pytest xfail decorator that uses lambda conditions to mark individual test cases as expected failures based on their arguments."
 readme = "README.md"
 license = "Apache-2.0"
