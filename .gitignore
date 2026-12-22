@@ -1,0 +1,16 @@
+# private/hidden directories
+_*/
+.*/
+!.idea/
+!.vscode/
+!.github/
+
+# Local files and temporary directories
+*.local.*
+*.log
+
+# Distribution and packaging
+build/
+dist/
+*.egg-info/
+*.egg

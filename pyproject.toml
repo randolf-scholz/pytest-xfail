@@ -1,0 +1,29 @@
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14"]
+build-backend = "uv_build"
+
+[project]
+requires-python = ">=3.12"
+name = "pytest-xfail"
+version = "0.1.0"
+description = "A pytest xfail decorator that uses lambda conditions to mark individual test cases as expected failures based on their arguments."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Randolf Scholz", email = "randolf.scholz@gmail.com" }]
+dependencies = ["pytest>=9.2.0"]
+classifiers = [
+    "Framework :: Pytest",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/randolf-scholz/pytest-xfail"
+
+[tool.pytest]
+testpaths = ["src", "tests"]
+addopts = ["--doctest-modules"]
