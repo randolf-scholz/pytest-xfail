@@ -203,6 +203,7 @@ class xfail(AbstractContextManager["xfail"]):
     # TODO: We can't really do better than this right now
     def __call__[**P](self, func: Callable[P, None], /) -> Callable[P, None]:
         r"""Decorator version of the context manager."""
+        __tracebackhide__ = True  # point pytest at the user's decorator line
         if self.defer:
             raise ValueError("Deferred xfail only supported in context-manager mode.")
 
@@ -221,6 +222,7 @@ class xfail(AbstractContextManager["xfail"]):
         return wrapper
 
     def __enter__(self) -> Self:
+        __tracebackhide__ = True  # point pytest at the user's `with` statement
         if callable(self.condition):
             raise TypeError("Callable conditions are only supported in decorator mode.")
 
@@ -243,6 +245,7 @@ class xfail(AbstractContextManager["xfail"]):
         traceback: TracebackType | None,
         /,
     ) -> bool:
+        __tracebackhide__ = True  # point pytest at the user's `with` statement
         if self.condition is False or not _xfail_enabled():
             return False
 

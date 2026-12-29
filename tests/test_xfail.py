@@ -300,3 +300,33 @@ def test_decorator_run_false_with_callable_condition() -> None:
 
     check(1)
     assert calls == [1]
+
+
+def test_traceback_hides_enter() -> None:
+    with (
+        pytest.raises(TypeError, match="decorator mode") as excinfo,
+        xfail(lambda: True),
+    ):
+        pass
+
+    visible = excinfo.traceback.filter(excinfo)
+    assert [entry.name for entry in visible] == ["test_traceback_hides_enter"]
+
+
+def test_traceback_hides_exit() -> None:
+    with (
+        pytest.raises(AssertionError, match="XPASS") as excinfo,
+        xfail(reason="lib/#1234", strict=True),
+    ):
+        pass
+
+    visible = excinfo.traceback.filter(excinfo)
+    assert [entry.name for entry in visible] == ["test_traceback_hides_exit"]
+
+
+def test_traceback_hides_call() -> None:
+    with pytest.raises(ValueError, match="context-manager mode") as excinfo:
+        xfail(defer=True)(raises_assertionerror)
+
+    visible = excinfo.traceback.filter(excinfo)
+    assert [entry.name for entry in visible] == ["test_traceback_hides_call"]
